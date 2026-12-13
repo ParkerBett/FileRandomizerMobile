@@ -35,7 +35,24 @@ private data class RenameItem(
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContent { FileRandomizerScreen() }
+        setContent {
+            MaterialTheme(
+                colorScheme = darkColorScheme(
+                    primary = androidx.compose.ui.graphics.Color(0xFF8DCF5F),
+                    onPrimary = androidx.compose.ui.graphics.Color(0xFF172016),
+                    secondary = androidx.compose.ui.graphics.Color(0xFFB5D99A),
+                    background = androidx.compose.ui.graphics.Color(0xFF121712),
+                    onBackground = androidx.compose.ui.graphics.Color(0xFFE8EFE5),
+                    surface = androidx.compose.ui.graphics.Color(0xFF1B231C),
+                    onSurface = androidx.compose.ui.graphics.Color(0xFFE8EFE5),
+                    surfaceVariant = androidx.compose.ui.graphics.Color(0xFF2A352B),
+                    onSurfaceVariant = androidx.compose.ui.graphics.Color(0xFFB9C7B8),
+                    outline = androidx.compose.ui.graphics.Color(0xFF526451)
+                )
+            ) {
+                FileRandomizerScreen()
+            }
+        }
     }
 }
 
@@ -135,14 +152,7 @@ private fun FileRandomizerScreen() {
         )
     }
 
-    MaterialTheme(
-        colorScheme = lightColorScheme(
-            primary = androidx.compose.ui.graphics.Color(0xFF315C35),
-            secondary = androidx.compose.ui.graphics.Color(0xFF8DCF5F),
-            surface = androidx.compose.ui.graphics.Color(0xFFF7F8F5)
-        )
-    ) {
-        Scaffold(
+    Scaffold(
             topBar = {
                 TopAppBar(
                     title = {
@@ -220,7 +230,6 @@ private fun FileRandomizerScreen() {
                 }
             }
         }
-    }
 }
 
 private fun randomName(): String = buildString(NAME_LENGTH) {
