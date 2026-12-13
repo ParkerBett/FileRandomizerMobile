@@ -35,7 +35,7 @@ jobs:
             exit 1
           fi
           echo "Using SDK manager: $SDKMANAGER"
-          yes | "$SDKMANAGER" --licenses
+          { yes || true; } | "$SDKMANAGER" --licenses
           "$SDKMANAGER" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Build debug APK
